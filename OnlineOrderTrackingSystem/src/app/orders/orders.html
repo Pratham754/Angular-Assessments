@@ -1,0 +1,39 @@
+<section class="card bg-dark border-secondary text-light">
+  <div class="card-body">
+    <h2 class="h4 mb-2">All Orders</h2>
+
+    <p class="text-secondary mb-2" *ngIf="orders.length > 0">Showing {{ orders.length }} orders</p>
+    <p class="text-secondary mb-2" *ngIf="orders.length === 0">No orders available.</p>
+
+    <div class="table-responsive" *ngIf="orders.length > 0">
+      <table class="table table-dark table-striped table-bordered mb-0">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Price</th>
+            <th>Order Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of orders">
+            <td>{{ order.id }}</td>
+            <td>{{ order.customerName }}</td>
+            <td>{{ order.price | currency:'INR' }}</td>
+            <td>{{ order.orderDate | date:'mediumDate' }}</td>
+            <td>
+              Status: {{ order.status | orderStatus }}
+              <span class="text-secondary" [ngSwitch]="order.status">
+                <span *ngSwitchCase="0">(Code 0)</span>
+                <span *ngSwitchCase="1">(Code 1)</span>
+                <span *ngSwitchCase="2">(Code 2)</span>
+                <span *ngSwitchDefault>(Code 3)</span>
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
